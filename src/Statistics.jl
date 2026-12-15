@@ -832,7 +832,7 @@ end
 """
     median!(v)
 
-Like [`median`](@ref), but may overwrite the input vector.
+Like [`median`](@ref), but may permute the elements of the input vector.
 """
 function median!(v::AbstractVector)
     isempty(v) && throw(ArgumentError("median of an empty array is undefined, $(repr(v))"))
