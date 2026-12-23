@@ -297,6 +297,14 @@ end
         @test (@inferred varm(r, m))::Float64 ≈ varm(collect(r), m)
     end
 
+    # issue #220: `dims` on a range used to hit an ambiguous `varm` method
+    for r in (1:8, 1:2:15, 1.0:0.5:4.0, LinRange(0, 1, 7), range(2.0, 3.0; length=5))
+        @test var(r; dims=1) ≈ var(collect(r); dims=1)
+        @test var(r; dims=1, corrected=false) ≈ var(collect(r); dims=1, corrected=false)
+        @test std(r; dims=1) ≈ std(collect(r); dims=1)
+        @test varm(r, [mean(r)]; dims=1) ≈ varm(collect(r), [mean(r)]; dims=1)
+    end
+
     @test @inferred(var(1.0:8.0)) == 6.
     @test varm(1.0:8.0,1.0) == varm(Vector(1.0:8.0),1)
     @test isnan(varm(1.0:1.0,1.0))

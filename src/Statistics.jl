@@ -415,6 +415,10 @@ function varm(v::AbstractRange, m; corrected::Bool=true)
     return corrected ? vv : vv * (l - 1) / l
 end
 
+# an array of means (from `dims`) uses the generic method, not the closed form above
+varm(v::AbstractRange, m::AbstractArray; corrected::Bool=true, dims=:) =
+    _varm(v, m, corrected, dims)
+
 function range_varm(v::AbstractRange, m)
     f  = first(v) - m
     s  = step(v)
