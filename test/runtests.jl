@@ -11,6 +11,16 @@ Random.seed!(123)
     let x = ((floatmax(1.0)/4)*3)
         @test middle(x, x) === x
     end
+    for T in (Float16, Float32, Float64)
+        x = nextfloat(zero(T))
+        @test middle(x, x) === x
+        @test middle(x, 5x) === 3x
+        @test middle(-5x, -x) === -3x
+        y = nextfloat(floatmin(T))
+        @test middle(y, y) === y
+        @test middle(floatmax(T), floatmax(T)) === floatmax(T)
+    end
+    @test middle(nextfloat(0f0), 0.0) === Float64(nextfloat(0f0))/2
     @test middle(1:8) === 4.5
     @test middle([1:8;]) === 4.5
 
@@ -32,6 +42,7 @@ end
     @test median([1.]) === 1.
     @test median([1.,3]) === 2.
     @test median([1.,3,2]) === 2.
+    @test median(fill(nextfloat(0.0), 2)) === nextfloat(0.0)
 
     @test median([1,3,2]) === 2.0
     @test median([1,3,2,4]) === 2.5

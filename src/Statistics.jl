@@ -799,6 +799,15 @@ equivalent in both value and type to computing their mean (`(x + y) / 2`).
 """
 middle(x::Number, y::Number) = x/2 + y/2
 
+function middle(x::Union{Float16,Float32,Float64}, y::Union{Float16,Float32,Float64})
+    a, b = promote(x, y)
+    # Halving first can underflow, so add first when the sum cannot overflow.
+    if max(abs(a), abs(b)) <= floatmax(a)/2
+        return (a + b)/2
+    end
+    return a/2 + b/2
+end
+
 """
     middle(a::AbstractArray)
 
